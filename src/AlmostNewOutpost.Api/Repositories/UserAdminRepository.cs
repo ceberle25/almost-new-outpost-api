@@ -1,6 +1,7 @@
 ﻿using AlmostNewOutpost.Api.Models.Responses;
 using Microsoft.EntityFrameworkCore;
 using AlmostNewOutpost.Api.Data;
+using AlmostNewOutpost.Api.Models.Entities;
 
 namespace AlmostNewOutpost.Api.Repositories
 {
@@ -28,6 +29,14 @@ namespace AlmostNewOutpost.Api.Repositories
                     ArchivedAtUtc = user.ArchivedAtUtc,
                 }).ToListAsync();
             return users;
+        }
+        public async Task<User?> FindByIdAsync(int userId)
+        {
+            return await _db.Users.FindAsync(userId);
+        }
+        public async Task SaveChangesAsync()
+        {
+            await _db.SaveChangesAsync();
         }
     }
 }
