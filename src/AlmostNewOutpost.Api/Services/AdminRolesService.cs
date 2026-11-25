@@ -1,0 +1,22 @@
+﻿using AlmostNewOutpost.Api.Data;
+using AlmostNewOutpost.Api.Repositories;
+using Microsoft.EntityFrameworkCore;
+using AlmostNewOutpost.Api.Models.Responses;
+using AlmostNewOutpost.Api.Models.Entities;
+
+
+namespace AlmostNewOutpost.Api.Services
+{
+    public class AdminRolesService : IAdminRolesService
+    {
+        private readonly IAdminRolesRepository _roles;
+        public AdminRolesService(IAdminRolesRepository roles)
+        {
+            _roles = roles;
+        }
+        public async Task<List<RoleDto>> GetAllAsync()
+        {
+            return await _roles.GetAllAsync();
+        }
+    }
+}
