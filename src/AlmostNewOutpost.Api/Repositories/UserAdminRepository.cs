@@ -38,5 +38,22 @@ namespace AlmostNewOutpost.Api.Repositories
         {
             await _db.SaveChangesAsync();
         }
+        public async Task<AdminUserDto?> FindUserAsync(int id)
+        {
+            AdminUserDto? adminuser = await (
+                 from user in _db.Users
+                 join role in _db.Roles on user.RoleId equals role.RoleId
+                 where user.UserId == id
+                 select new AdminUserDto
+                 {
+                     Id = user.UserId,
+                     Username = user.Username,
+                     RoleId = role.RoleId,
+                     Role = role.RoleName,
+                     ArchivedAtUtc = user.ArchivedAtUtc
+                 }).FirstOrDefaultAsync();
+
+            return adminuser;
+        }
     }
 }

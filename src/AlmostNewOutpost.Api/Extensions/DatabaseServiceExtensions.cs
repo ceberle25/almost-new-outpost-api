@@ -3,6 +3,7 @@ using AlmostNewOutpost.Api.Options;
 using AlmostNewOutpost.Api.Repositories;
 using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
+using AlmostNewOutpost.Api.Services;
 
 namespace AlmostNewOutpost.Api.Extensions;
 
@@ -27,6 +28,7 @@ public static class DatabaseServiceExtensions
         services.AddScoped<IPurchaseRepository, PurchaseRepository>();
         services.AddScoped<IUserAdminRepository, UserAdminRepository>();
         services.AddScoped<IAdminRolesRepository, AdminRolesRepository>();
+        services.AddScoped<IUserService, UserService>();
 
         return services;
     }

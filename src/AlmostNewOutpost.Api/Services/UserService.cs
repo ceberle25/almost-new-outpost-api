@@ -6,7 +6,7 @@ using AlmostNewOutpost.Api.Models.Entities;
 
 namespace AlmostNewOutpost.Api.Services
 {
-    public class UserService
+    public class UserService : IUserService
     {
         private readonly IUserAdminRepository _users;
 
@@ -48,5 +48,11 @@ namespace AlmostNewOutpost.Api.Services
             await _users.SaveChangesAsync();
             return UserOperationStatus.Success;
         }
+        public async Task<AdminUserDto?> FindUserAsync(int id)
+        {
+            List<AdminUserDto> users = await _users.GetAllAsync(true);
+            return users.FirstOrDefault(user => user.Id == id);
+        }
+
     }
 }

@@ -6,6 +6,7 @@ using AlmostNewOutpost.Api.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using AlmostNewOutpost.Api.Repositories;
 
 namespace AlmostNewOutpost.Api.Controllers.Admin
 {
@@ -15,12 +16,12 @@ namespace AlmostNewOutpost.Api.Controllers.Admin
     {
         private readonly OutpostDbContext _db;
         private readonly IPasswordHasher<User> _passwordHasher;
-        private readonly UserService _userService;
+        private readonly IUserService _userService;
 
         public AdminUsersController(
             OutpostDbContext db,
             IPasswordHasher<User> passwordHasher,
-            UserService userService)
+            IUserService userService)
         {
             _db = db;
             _passwordHasher = passwordHasher;
@@ -222,6 +223,6 @@ namespace AlmostNewOutpost.Api.Controllers.Admin
                 }).FirstOrDefaultAsync();
 
             return adminuser;
-        }
+        } 
     }
 }
