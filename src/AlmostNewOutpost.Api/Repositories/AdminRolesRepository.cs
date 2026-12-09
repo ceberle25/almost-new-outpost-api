@@ -26,6 +26,15 @@ namespace AlmostNewOutpost.Api.Repositories
             .ToListAsync();
             return roles;
         }
+        public async Task<RoleDto?> GetRolesByIdAsync(int roleId)
+        {
+            RoleDto? role = await _db.Roles
+                .OrderBy(role => role.RoleId)
+                .Select(role => new RoleDto { RoleId = role.RoleId, RoleName = role.RoleName })
+                .Where(role => role.RoleId == roleId)
+                .FirstOrDefaultAsync();
+            return role;
+        }
     }
 }
 

@@ -18,5 +18,10 @@ namespace AlmostNewOutpost.Api.Services
         {
             return await _roles.GetAllAsync();
         }
+
+        public async Task<RoleDto?> GetRolesByIdAsync(int roleId)
+        {
+            return await _roles.GetRolesByIdAsync(roleId);
+        }
     }
 }
