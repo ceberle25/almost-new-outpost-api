@@ -34,6 +34,7 @@ namespace AlmostNewOutpost.Api.Repositories
         {
             return await _db.Users.FindAsync(userId);
         }
+
         public async Task SaveChangesAsync()
         {
             await _db.SaveChangesAsync();
@@ -55,5 +56,36 @@ namespace AlmostNewOutpost.Api.Repositories
 
             return adminuser;
         }
+
+        public async Task<bool> UsernameExistsAsync(string username, int? excludeUserId = null)
+        {
+            return await _db.Users.AnyAsync(user =>
+                user.Username == username &&
+                (excludeUserId == null || user.UserId != excludeUserId.Value));
+        }
+        public async Task<bool> RoleExistsAsync(int roleId)
+        {
+            return await _db.Roles.AnyAsync(role => role.RoleId == roleId);
+        }
+
+        public void Add(User user)
+        {
+            _db.Users.Add(user);
+        }
+
+        public async Task<bool> TrySaveChangesAsync()
+        {
+            try
+            {
+                await _db.SaveChangesAsync();
+                return true;
+            }
+            catch (DbUpdateException exception)
+                when (DatabaseErrors.GetErrorNumber(exception) == DatabaseErrors.DuplicateKey)
+            {
+                return false;
+            }
+        }
+
     }
 }

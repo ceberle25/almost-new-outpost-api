@@ -5,6 +5,8 @@
         Success,
         NotFound,
         AlreadyArchived,
-        NotArchived
+        NotArchived,
+        NameTaken,
+        RoleNotFound
     }
 }

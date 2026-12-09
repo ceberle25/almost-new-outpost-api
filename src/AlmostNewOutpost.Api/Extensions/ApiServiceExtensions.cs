@@ -4,6 +4,8 @@ using AlmostNewOutpost.Api.Services;
 using Microsoft.Extensions.Options;
 using FrameworkCorsOptions = Microsoft.AspNetCore.Cors.Infrastructure.CorsOptions;
 using OutpostCorsOptions = AlmostNewOutpost.Api.Options.CorsOptions;
+using Microsoft.AspNetCore.Identity;
+using AlmostNewOutpost.Api.Models.Entities;
 
 namespace AlmostNewOutpost.Api.Extensions;
 
@@ -36,6 +38,7 @@ public static class ApiServiceExtensions
 
         services.AddScoped<ProductService>();
         services.AddScoped<IUserService, UserService>();
+        services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
         services.AddScoped<PurchaseService>();
         services.AddScoped<IAdminRolesService, AdminRolesService>();
 

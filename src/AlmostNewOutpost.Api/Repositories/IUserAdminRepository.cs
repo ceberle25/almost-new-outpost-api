@@ -1,7 +1,5 @@
-﻿
-using AlmostNewOutpost.Api.Models.Entities;
+﻿using AlmostNewOutpost.Api.Models.Entities;
 using AlmostNewOutpost.Api.Models.Responses;
-using Microsoft.AspNetCore.Mvc;
 
 namespace AlmostNewOutpost.Api.Repositories
 {
@@ -11,5 +9,9 @@ namespace AlmostNewOutpost.Api.Repositories
         Task<User?> FindByIdAsync(int userId);
         Task SaveChangesAsync();
         Task<AdminUserDto?> FindUserAsync(int id);
+        Task<bool> UsernameExistsAsync(string username, int? excludeUserId = null);
+        Task<bool> RoleExistsAsync(int roleId);
+        void Add(User user);
+        Task<bool> TrySaveChangesAsync();
     }
 }
