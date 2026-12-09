@@ -46,6 +46,18 @@ namespace AlmostNewOutpost.Api.Controllers.Admin
         }
 
 
+        [HttpGet("{id:int}/users")]
+        public async Task<ActionResult<List<AdminUserDto>>> GetActiveUsersByRoleAsync(int id)
+        {
+            List<AdminUserDto>? users = await _roles.GetActiveUsersByRoleAsync(id);
+            if (users == null)
+            {
+                return Problem(title: "Role not found.", statusCode: StatusCodes.Status404NotFound);
+            }
+
+            return Ok(users);
+        }
+
     }
 }
 

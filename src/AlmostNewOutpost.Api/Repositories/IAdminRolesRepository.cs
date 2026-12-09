@@ -9,5 +9,6 @@ namespace AlmostNewOutpost.Api.Repositories
         {
             Task<List<RoleDto>> GetAllAsync();
             Task<RoleDto?> GetRolesByIdAsync(int roleId);
-    }
-    }
+            Task<List<AdminUserDto>> GetActiveUsersByRoleAsync(int roleId);
+        }
+}
